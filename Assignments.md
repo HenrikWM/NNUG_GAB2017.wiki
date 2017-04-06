@@ -18,7 +18,7 @@ A Logic Apps project containing the workflow for creating a diploma with the use
 
 #### Quiz.Functions
 
-A Azure Functions project for background-tasks triggered by the web application and the Logic Apps workflow to do highscore-calculation, diploma-image generation etc.
+An Azure Functions project for background-tasks triggered by the web application and the Logic Apps workflow to do highscore-calculation, diploma-image generation etc.
 
 ## Assignment 1
 
