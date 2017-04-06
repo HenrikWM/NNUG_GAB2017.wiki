@@ -10,15 +10,15 @@ An ASP.NET MVC Web application that handles the user interaction. A user is able
 
 #### Quiz.DataAccess
 
-A persistance layer for the web application so that entered data can be persisted using a database such as SQL Azure, MongoDB, DocumentDB, Azure Table Storage etc.
+A persistance layer for the web application so that user data can be persisted using a database such as SQL Azure, MongoDB, DocumentDB, Azure Table Storage etc.
 
 #### Quiz.Workflows
 
-A Logic Apps project containing the workflow for creating a diploma with the user's name, handling social media sharing etc.
+A Logic Apps project containing the workflow for creating a diploma with the user's name and handling social media sharing.
 
 #### Quiz.Functions
 
-An Azure Functions project for background-tasks triggered by the web application and the Logic Apps workflow to do highscore-calculation, diploma-image generation etc.
+An Azure Functions project for asynchronous tasks triggered by the Logic Apps workflow to generate a diploma image and to calculate high-scores.
 
 ## Assignment 1
 
