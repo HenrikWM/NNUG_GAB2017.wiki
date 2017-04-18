@@ -20,9 +20,7 @@ A Logic Apps project containing the workflow for creating a diploma with the use
 
 An Azure Functions project for asynchronous tasks triggered by the Logic Apps workflow to generate a diploma image and to calculate high-scores.
 
-## Assignment 1
-
-
+## Assignment 1 - Deploy to Azure
 
 ## Assignment 2
 
