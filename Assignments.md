@@ -76,7 +76,7 @@ Goal: Your `quizweb` app in Azure is storing quizes, questions, answers and quiz
 4. In `Global.asax.cs`, remove `InMemoryDbConfiguration.Seed()` and replace it with your own optional Db-initialization.
 5. Update the `web.config` `connectionStrings` section in `Quiz.Web` with your DB-connectionstring for a local DB-instance, or use just one that will be the same for production. If local testing looks good, try publishing the `Quiz.Web` app again and test the deployed app.
 
-Tip: Even though Microsoft's [own documentation](https://docs.microsoft.com/en-us/aspnet/web-forms/overview/deployment/visual-studio-web-deployment/deploying-to-production) sometimes shows you Web Deploy Publish Profils with secrets (database username and password), it doesn't mean it's a good idea to check-in the Publish Profiles into a source code repository. See [](https://blog.falafel.com/keeping-secrets-with-azure-key-vault) for inspiration on how to obtain a connectionstring using Azure KeyVault. Azure KeyVault is the preferred service to store your Azure app secrets.
+Tip: Even though Microsoft's [own documentation](https://docs.microsoft.com/en-us/aspnet/web-forms/overview/deployment/visual-studio-web-deployment/deploying-to-production) sometimes shows you Web Deploy Publish Profils with secrets (database username and password), it is NOT a good practice check-in the Publish Profiles into a source code repository. See [](https://blog.falafel.com/keeping-secrets-with-azure-key-vault) for inspiration on how to obtain a connectionstring using Azure KeyVault. Azure KeyVault is the preferred service to store your Azure app secrets.
 
 ## Assignment 3 - Create a Logic App workflow
 
