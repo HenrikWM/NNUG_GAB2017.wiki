@@ -52,10 +52,10 @@ Goal: Your `quizweb` app exists on http://nnug-gab2017-<your initials>-quizweb.a
 3. You should see the "App Service" window pop-up, and you should see your logged-in user in the upper-right corner.
 4. Click the "New"-button to the lower-right to create a new resource group.
 5. You should see the "Create App Service"-window pop-up. Enter the following details:
-* Web App Name: "nnug-gab2017-<your initials>-quizweb"
-* Resource group: "nnug-gab2017-<your initials>"
+* Web App Name: `nnug-gab2017-<your initials>-quizweb`
+* Resource group: `nnug-gab2017-<your initials>`
 * App Service Plan: Click "New", enter:
-** App Service Plan: "nnug-gab2017-<your initials>"
+** App Service Plan: `nnug-gab2017-<your initials>`
 ** Location: West Europe
 6. Click on the "Ok"-button. Click "Create" on the "Create App Service"-window. It will create an App Service, Resource Group and App Service Plan.
 7. Wait until you see the "Publish"-window. Click the "Validate connection"-button to ensure that the Azure-resources are ready. Click "Publish" to publish the web app.
