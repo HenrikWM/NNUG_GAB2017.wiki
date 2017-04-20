@@ -21,8 +21,6 @@ A Logic Apps project containing the workflow for creating a diploma with the use
 An Azure Functions project for asynchronous tasks triggered by the Logic Apps workflow to generate a diploma image and to calculate high-scores.
 
 ### Data flow between services
-
-### Data flow between services
 ![](https://github.com/HenrikWM/NNUG_GAB2017/blob/master/src/Assets/Diagrams/Diagram%20with%20data%20flow.png)
 
 [View large version](https://github.com/HenrikWM/NNUG_GAB2017/blob/master/src/Assets/Diagrams/Diagram%20with%20data%20flow.png)
