@@ -105,19 +105,18 @@ Goal: Create a Logic App workflow that generates a json-response and see the dip
 Tip: Install the [Logic App Tools extension](https://visualstudiogallery.msdn.microsoft.com/e25ad307-46cf-412e-8ba5-5b555d53d2d9/view/Reviews) for Visual Studio 2015 for better tooling experience.
 
 1. Create a workflow, name it `nnug-gab2017-{your initials}-quizapp-workflow`.
-2. Create a step that returns the following json: `{ "diplomaUrl: http://your-diploma-url-in-a-blob-container }`.
-3. Create a new `quizweb` Public Blob Container in your Azure Storage Account and find a trophy-image to save in the container. Note the url of the image and use that as a hard-coded `diplomaUrl` in the json-file.
-4. In the `src\QuizApp\Quiz.Web\Areas\Quiz\Views\QuizTaking\QuizCompleted.cshtml` view, make sure that the `expectedDiplomaFileUrl` will contain the correct `diplomaUrl`-value from the json-file.
-5. In the `QuizCompleted`-action in `src\QuizApp\Quiz.Web\Areas\Quiz\Controllers\QuizTakingController.cs`, find the TODO and trigger your workflow there.
+2. Create a step that returns a `Diploma.json`-file: `{ "diplomaUrl": "http://your-diploma-url-in-a-blob-container" }`.
+3. Create a new `quizweb` Public Blob Container in your Azure Storage Account and find a fancy trophy-image to save in the container. Note the URL of the image and use it for the `diplomaUrl` in the `Diploma.json`-file.
+4. In the `QuizCompleted`-action in `src\QuizApp\Quiz.Web\Areas\Quiz\Controllers\QuizTakingController.cs`, find the TODO and trigger your workflow there.
 
-Test the application by completing a quiz. If everything works the workflow should be triggered and a json-file should eventually be received by the polling JavaScript-code, and the image in `diplomaUrl` should appear on the "QuizCompleted"-page.
+Test the application by completing a quiz. If everything works the workflow should be triggered and a `Diploma.json`-file should eventually be received by the polling JavaScript-code, and the image in `diplomaUrl` should appear on the "QuizCompleted"-page.
 
-You can now do the same with the quiz-score and return it with the json and have it appear on the "QuizCompleted"-page. Or continue to create the diploma in an Azure Function.
+For an extra challenge you can now do the same with the quiz-score and return it as well in the `Diploma.json`-file. Or continue to Assignment 4 to write an Azure Function that will generate the diploma with name and score.
 
 ## Assignment 4 - Create an Azure Function
 
 Take-away: Have created an Azure Function to generate the diploma, and use it in a Logic App workflow.
-Goal: Have the Logic App workflow use an Azure Function to generate a diploma based on participant's name and score. As an extra challenge you can use another Function to calculate the score, and return it in the json-response.
+Goal: Have the Logic App workflow use an Azure Function to generate a diploma based on participant's name and score. As an extra challenge you can use another Function to calculate the score, and return it in the `Diploma.json`-file
 
 1.
 2.
