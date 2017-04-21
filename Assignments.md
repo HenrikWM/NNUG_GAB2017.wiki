@@ -68,15 +68,32 @@ Now that you have your app hosted and deployed, you can start adding Azure Servi
 ## Assignment 2 - Adding a storage service
 
 Take-away: Have implemented persistence with storage service in the quiz application using an Azure service such as Azure SQL, Table Storage, MongoDB, DocumentDB etc.
-Goal: Your `quizweb` app in Azure is storing quizes, questions, answers and quiz-attempts using an Azure storage service.
+Goal: Your `quizweb` app in Azure is storing quizzes, questions, answers and quiz-attempts using an Azure storage service.
 
 1. Create a new class library project in the `30 - Infrastructure` folder in Visual Studio. Its name should reflect the storage service you have chosen. E.g. `Quiz.DataAccess.Ef` if using SQL Azure with EntityFramework, or `Quiz.DataAccess.DocumentDB` if using DocumentDB.
 2. Implement a similar folder-structure and class-naming as the `Quiz.DataAccess.InMemory` project for your storage implementation.
 3. In the `Quiz.Web` project replace every `private readonly IQuizItemRepository _quizItemRepository = InMemoryQuizItemRepository.Instance` (or similar) with your implementation. Hint: find the controllers in `Quiz.Web.Areas.Quiz.Controllers` and `Quiz.Web.Areas.Scores.Controllers`.
 4. In `Global.asax.cs`, remove `InMemoryDbConfiguration.Seed()` and replace it with your own optional Db-initialization.
-5. Update the `web.config` `connectionStrings` section in `Quiz.Web` with your DB-connectionstring for a local DB-instance, or use just one that will be the same for production. If local testing looks good, try publishing the `Quiz.Web` app again and test the deployed app.
 
-Tip: Even though Microsoft's [own documentation](https://docs.microsoft.com/en-us/aspnet/web-forms/overview/deployment/visual-studio-web-deployment/deploying-to-production) sometimes shows you Web Deploy Publish Profils with secrets (database username and password), it is NOT a good practice check-in the Publish Profiles into a source code repository. See [](https://blog.falafel.com/keeping-secrets-with-azure-key-vault) for inspiration on how to obtain a connectionstring using Azure KeyVault. Azure KeyVault is the preferred service to store your Azure app secrets.
+### Create a new SQL Azure service
+
+1. Open the documentation on how to [create a SQL Server database](https://docs.microsoft.com/en-us/azure/sql-database/sql-database-get-started-portal) in Azure and follow the steps under "Create a SQL database".
+2. Enter the following details:
+* Database name: `QuizApp`
+* Resource group: `nnug-gab2017-{your initials}`
+* Server: Click to create a new server.
+
+3. Enter the following server details:
+* Server name: `nnug-gab2017-{your initials}-dbserver`
+* Server admin login: `nnug-gab2017-{your initials}-sysadmin`
+* Password: [Generate passord here](https://passwordsgenerator.net/)
+* Location: West Europe
+
+4. Click `Create` and wait a few moments.
+5. Find and click on your new database server in the Azure portal, and in the firewall settings add your client IP. See "Create a server-level firewall rule" in the [documentation](https://docs.microsoft.com/en-us/azure/sql-database/sql-database-get-started-portal).
+6. Update the `web.config` `connectionStrings` section and the `QuizAppSqlDb`-connection in `Quiz.Web` with your details. Run the app locally and see if your changes gets saved to the database. If local testing looks good, try publishing the `Quiz.Web` to Azure and test the deployed web app.
+
+Tip: Using Web Deploy Publish Profiles are a good first step for testing but for production you should either inject secrets such as connectionstrings in the deployment pipeline (Octopus Deploy, TeamCity etc.) or use a secret store like Azure KeyVault. Do NOT check-in connectionstrings to source control. See [this KeyVault-guide](https://blog.falafel.com/keeping-secrets-with-azure-key-vault) for inspiration on how to obtain a connectionstring using Azure KeyVault. Azure KeyVault is the preferred service to store your Azure app secrets.
 
 ## Assignment 3 - Create a Logic App workflow
 
