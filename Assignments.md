@@ -67,13 +67,15 @@ Now that you have your app hosted and deployed, you can start adding Azure Servi
 
 ## Assignment 2 - Adding a storage service
 
-Take-away: Have implemented persistence with storage service in the quiz application using an Azure service such as Azure SQL, Table Storage, MongoDB, DocumentDB etc.
+Take-away: Have implemented persistence in the quiz application with a storage service in Azure such as Azure SQL, Table Storage, MongoDB, DocumentDB etc.
 Goal: Your `quizweb` app in Azure is storing quizzes, questions, answers and quiz-attempts using an Azure storage service.
 
 1. Create a new class library project in the `30 - Infrastructure` folder in Visual Studio. Its name should reflect the storage service you have chosen. E.g. `Quiz.DataAccess.Ef` if using SQL Azure with EntityFramework, or `Quiz.DataAccess.DocumentDB` if using DocumentDB.
 2. Implement a similar folder-structure and class-naming as the `Quiz.DataAccess.InMemory` project for your storage implementation.
 3. In the `Quiz.Web` project replace every `private readonly IQuizItemRepository _quizItemRepository = InMemoryQuizItemRepository.Instance` (or similar) with your implementation. Hint: find the controllers in `Quiz.Web.Areas.Quiz.Controllers` and `Quiz.Web.Areas.Scores.Controllers`.
 4. In `Global.asax.cs`, remove `InMemoryDbConfiguration.Seed()` and replace it with your own optional Db-initialization.
+
+The following will guide you through creating an Azure SQL Database hosted in an Azure SQL Database server. Feel free to use any other storage service in Azure instead.
 
 ### Create a new SQL Azure service
 
