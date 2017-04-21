@@ -99,12 +99,17 @@ Tip: Using Web Deploy Publish Profiles are a good first step for testing but for
 
 ## Assignment 3 - Create a Logic App workflow
 
-Take-away: Have created a Logic App workflow and configured workflow steps to run custom C#-code, do social media updates etc.
-Goal: Create a Logic App workflow that generates a diploma with the quiz-participant's name and score.
+Take-away: Have created a Logic App workflow and configured workflow steps to serve a json-file with a diploma-url, do social media updates etc.
+Goal: Create a Logic App workflow that generates a json-response and see the diploma on the "Quiz Completed"-page. As an extra challenge, add more steps for social media sharing, posting quiz-results to Slack etc.
 
-xx. Create a diploma-image with user's name and score.
-xx. Save it as an image and place it into a new `quizweb` Public Blob Container in your Azure Storage Account.
-xx. In `web.config` in `Quiz.Web`, update the `QuizAppBlobContainerUrl` appsetting with your Blob Container Url.
-xx. In the `src\QuizApp\Quiz.Web\Areas\Quiz\Views\QuizTaking\QuizCompleted.cshtml` view, make sure that the `expectedDiplomaFileUrl` will contain the correct path for the user's diploma.
+Tip: Install the [Logic App Tools extension](https://visualstudiogallery.msdn.microsoft.com/e25ad307-46cf-412e-8ba5-5b555d53d2d9/view/Reviews) for Visual Studio 2015 for better tooling experience.
+
+* Create workflow
+* Create a step that returns the following json: `{ "diplomaUrl: http://your-diploma-url-in-a-blob-container }`
+* Create a new `quizweb` Public Blob Container in your Azure Storage Account and find a trophy-image to save in the container. Note the url of the image and use that as the hard-coded `diplomaUrl` in the json-file.
+* In the `src\QuizApp\Quiz.Web\Areas\Quiz\Views\QuizTaking\QuizCompleted.cshtml` view, make sure that the `expectedDiplomaFileUrl` will contain the correct path for the diploma.
+* In the `QuizCompleted`-action in `C:\Projects\NNUG\GAB\GAB2017\src\QuizApp\Quiz.Web\Areas\Quiz\Controllers\QuizTakingController.cs`, find the TODO and trigger your workflow there.
+
+Test the application by completing a quiz. If everything works the workflow should be triggered and a json-file should eventually be received by the polling JavaScript-code, and the image in `diplomaUrl` should appear on the "QuizCompleted"-page.
 
 ## Assignment 4 - Create an Azure Function
