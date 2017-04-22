@@ -107,7 +107,7 @@ Goal: Create a Logic App workflow that generates a json-response and see the dip
 
 You can check out the branch `start_here_with_sqlazure` or continue with your own code from previous steps. You will need to create an Azure SQL Database server to use a SQL Azure database. See previous assignment for the guide for this.
 
-Tip: Install the [Logic App Tools extension](https://visualstudiogallery.msdn.microsoft.com/e25ad307-46cf-412e-8ba5-5b555d53d2d9/view/Reviews) for Visual Studio 2015 for better tooling experience.
+Tip: Install the [Logic App Tools extension](https://visualstudiogallery.msdn.microsoft.com/e25ad307-46cf-412e-8ba5-5b555d53d2d9/view/Reviews) for Visual Studio 2015 for better tooling experience. For Visual Studio 2017, [download it here](https://marketplace.visualstudio.com/items?itemName=VinaySinghMSFT.AzureLogicAppsToolsforVisualStudio-18551)
 
 1. Create a workflow, name it `nnug-gab2017-{your initials}-quizapp-workflow`.
 2. Create a step that returns a `Diploma.json`-file: `{ "diplomaUrl": "http://your-diploma-url-in-a-blob-container" }`.
