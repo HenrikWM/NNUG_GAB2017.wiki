@@ -39,7 +39,10 @@ An Azure Functions project for asynchronous tasks triggered by the Logic Apps wo
 
 Tip: Make sure you are logged-in with your Azure-account in Visual Studio before you begin.
 
-Clone the [GAB2017-repository](https://github.com/HenrikWM/NNUG_GAB2017) and checkout the `start-here` branch.
+### Get started
+
+Clone the [GAB2017-repository](https://github.com/HenrikWM/NNUG_GAB2017) and checkout the `start-here` branch. If you want to skip to Logic Apps and Assignment 3, checkout `start_here_with_sqlazure`. You will need to create your own Azure SQL Database Server, see the last part of Assignment 2.
+
 The `master` branch contains a final solution reference if you need inspiration or get stuck. It uses SQL Azure as storage service and contains hints for the Logic Apps and Azure Functions implementations.
 
 ## Assignment 1 - Deploying Quiz.Web to Azure
